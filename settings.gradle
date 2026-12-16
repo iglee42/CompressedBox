@@ -1,14 +1,13 @@
 pluginManagement {
     repositories {
-        maven { url = 'https://maven.fabricmc.net/' }
-        maven { url = 'https://maven.architectury.dev/' }
-        maven { url = 'https://files.minecraftforge.net/maven/' }
+        mavenLocal()
         gradlePluginPortal()
+        maven { url = 'https://maven.minecraftforge.net/' }
     }
 }
 
-rootProject.name = 'Compressed Box'
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+}
 
-include 'common'
-include 'fabric'
-include 'forge'
+rootProject.name = 'Compressed Box'

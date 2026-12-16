@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "fr.iglee42.compressedbox.mixins",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "refmap": "compressedbox.refmap.json",
+  "client": [
+  ],
+  "mixins": [
+    "StructureTemplateAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
