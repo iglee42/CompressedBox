@@ -25,8 +25,8 @@ import java.util.function.Function;
 
 public abstract class Module extends BlockEntity {
 
-    @Setter(AccessLevel.PRIVATE)
-    private @Nullable Box clientBox = null;
+    /*@Setter(AccessLevel.PRIVATE)
+    private @Nullable Box clientBox = null;*/
 
     public Module(BlockEntityType<?> blockEntityType, BlockPos blockPos, BlockState blockState) {
         super(blockEntityType, blockPos, blockState);
@@ -58,19 +58,19 @@ public abstract class Module extends BlockEntity {
     }
 
     protected void loadModule(CompoundTag tag){
-        if (tag.contains("box") && level != null && level.isClientSide) {
+        /*if (tag.contains("box") && level != null && level.isClientSide) {
             try {
                 setClientBox(Box.load(tag.getCompound("box")));
             } catch (Exception e){
                 setClientBox(null);
             }
-        }
+        }*/
     }
 
     protected void save(CompoundTag tag, boolean forClient){
-        if (forClient && getBox() != null && level != null){
+        /*if (forClient && getBox() != null && level != null){
             tag.put("box",getBox().save());
-        }
+        }*/
     }
 
     protected void clientTick(Level level,BlockPos pos,BlockState state){};
@@ -80,29 +80,22 @@ public abstract class Module extends BlockEntity {
         if (level == null) return;
         level.sendBlockUpdated(pos,state,state,2);
         if (!level.dimension().equals(Box.DIMENSION)) return;
-        if (getBox() == null) return;
         if (level.isClientSide) clientTick(level,pos,state);
-        else serverTick((ServerLevel) level, pos, state);
+        if (getBox() == null) return;
+        if (level.isClientSide) return;
+        serverTick((ServerLevel) level, pos, state);
     }
 
     @Nullable
     public Box getBox(){
         if (level == null) return null;
-        if (level.isClientSide){
-            if (clientBox == null){
-                return null;
-            }
-            return clientBox;
-        }
+        if (level.isClientSide)
+            return null;
         BoxesSaveData data = BoxesSaveData.get(level);
         return data.getBoxByBlockPos(getBlockPos());
     }
 
     public void added(){};
     public void removed(){};
-
-
-
-
 
 }

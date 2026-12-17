@@ -1,7 +1,7 @@
 package fr.iglee42.compressedbox.forge.implementations;
 
 import fr.iglee42.compressedbox.CompressedBox;
-import fr.iglee42.compressedbox.containers.fluids.SimpleFluidContainer;
+import fr.iglee42.compressedbox.blockentities.modules.TankModule;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
@@ -26,7 +26,7 @@ public class FluidStackListWrapper implements IFluidHandler {
 
     @Override
     public int getTankCapacity(int tank) {
-        return (int) SimpleFluidContainer.MAX_FLUID;
+        return TankModule.CAPACITY;
     }
 
     @Override

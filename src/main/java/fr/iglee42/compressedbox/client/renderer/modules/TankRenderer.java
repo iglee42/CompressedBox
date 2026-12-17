@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fr.iglee42.compressedbox.blockentities.modules.TankModule;
 import fr.iglee42.compressedbox.client.EmptyBlockAndTintGetter;
 import fr.iglee42.compressedbox.client.LiquidBlockVertexConsumer;
-import fr.iglee42.compressedbox.containers.fluids.SimpleFluidContainer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -23,7 +22,7 @@ public class TankRenderer implements BlockEntityRenderer<TankModule> {
 
         if (!stack.isEmpty()) {
             poseStack.pushPose();
-            float fill = (float) stack.getAmount() / SimpleFluidContainer.MAX_FLUID;
+            float fill = (float) stack.getAmount() / be.getHandler().getCapacity();
             if (fill <= 0) return;
             AABB box = new AABB(
                     1/16D,

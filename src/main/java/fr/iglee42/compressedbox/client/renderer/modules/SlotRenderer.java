@@ -17,7 +17,7 @@ public class SlotRenderer implements BlockEntityRenderer<SlotModule> {
     public SlotRenderer(BlockEntityRendererProvider.Context context) { }
     @Override
     public void render(SlotModule be, float f, PoseStack poseStack, MultiBufferSource buffer, int i, int j) {
-        ItemStack stack = be.getHandler().getItem(0);
+        ItemStack stack = be.getHandler().getStackInSlot(0);
         Minecraft minecraft = Minecraft.getInstance();
 
         if (!stack.isEmpty()) {

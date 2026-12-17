@@ -1,21 +1,17 @@
 package fr.iglee42.compressedbox.blocks.modules;
 
 import fr.iglee42.compressedbox.blockentities.modules.TankModule;
-import fr.iglee42.compressedbox.containers.fluids.SimpleFluidContainer;
 import fr.iglee42.compressedbox.registries.CBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
 
 public class TankModuleBlock extends ModuleBlock<TankModule> {
     public TankModuleBlock(Properties props) {
@@ -35,55 +31,7 @@ public class TankModuleBlock extends ModuleBlock<TankModule> {
         if (itemStack.isEmpty()) return InteractionResult.PASS;
         if (level.isClientSide()) return InteractionResult.sidedSuccess(true);
         if (!(level.getBlockEntity(blockPos) instanceof TankModule tank)) return InteractionResult.PASS;
-        if (itemStack.getItem() instanceof BucketItem bucket){
-            if (bucket.getFluid().equals(Fluids.EMPTY)){
-                if (tank.getHandler().isEmpty()) return InteractionResult.PASS;
-                if (tank.getHandler().getFluid().getAmount() >= 1000){
-                    FluidStack stack = tank.getHandler().removeFluid(1000);
-                    if (!player.isCreative()) {
-                        ItemStack filledBucket = new ItemStack(stack.getFluid().getBucket());
-                        itemStack.shrink(1);
-                        if (itemStack.isEmpty()) {
-                            player.setItemInHand(interactionHand, filledBucket);
-                        } else {
-                            player.getInventory().add(filledBucket);
-                        }
-                    }
-                    return InteractionResult.CONSUME_PARTIAL;
-                }
-            } else {
-                if (tank.getHandler().isEmpty()){
-                    FluidStack newStack = new FluidStack(bucket.getFluid(),1000);
-                    tank.getHandler().setFluid(newStack);
-                    if (!player.isCreative()) {
-
-                        itemStack.shrink(1);
-                        if (itemStack.isEmpty()) {
-                            player.setItemInHand(interactionHand, Items.BUCKET.getDefaultInstance());
-                        } else {
-                            player.getInventory().add(Items.BUCKET.getDefaultInstance());
-                        }
-                    }
-                    return InteractionResult.CONSUME_PARTIAL;
-                }
-                if (!tank.getHandler().getFluid().isFluidEqual(new FluidStack(bucket.getFluid(),1))) return InteractionResult.PASS;
-                FluidStack inHandler = tank.getHandler().getFluid();
-                if (inHandler.getAmount() <= SimpleFluidContainer.MAX_FLUID - 1000){
-                    FluidStack newStack = inHandler.copy();
-                    newStack.setAmount(inHandler.getAmount() + 1000);
-                    tank.getHandler().setFluid(newStack);
-                    if (!player.isCreative()) {
-                        itemStack.shrink(1);
-                        if (itemStack.isEmpty()) {
-                            player.setItemInHand(interactionHand, Items.BUCKET.getDefaultInstance());
-                        } else {
-                            player.getInventory().add(Items.BUCKET.getDefaultInstance());
-                        }
-                    }
-                    return InteractionResult.CONSUME_PARTIAL;
-                }
-            }
-        }
+        FluidUtil.interactWithFluidHandler(player, interactionHand, tank.getHandler());
         return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 
